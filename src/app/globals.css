@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+/* =============================================================================
+   LIVE LOCAL HIMALAYA — DESIGN TOKENS  (Phase 2 — FINALIZED)
+   All values chosen and locked in Phase 2 (Visual Identity).
+   Do NOT add arbitrary hex values in component className — use these tokens only.
+   ============================================================================= */
+
+@theme {
+  /* ---------------------------------------------------------------------------
+     BRAND GREEN — Primary color. Forest/mountain green, rich not neon.
+     Inspired by Uttarakhand's oak & rhododendron forests.
+  --------------------------------------------------------------------------- */
+  --color-brand-green-50:  #f2f8f2;
+  --color-brand-green-100: #deeedd;
+  --color-brand-green-200: #b9d9b7;
+  --color-brand-green-300: #8cbf89;
+  --color-brand-green-500: #4a7c59;   /* Primary — action, headings accent */
+  --color-brand-green-600: #3a6347;
+  --color-brand-green-700: #2c4d37;
+  --color-brand-green-800: #1e3526;
+  --color-brand-green-900: #122018;
+
+  /* ---------------------------------------------------------------------------
+     BRAND SKY — Secondary color. Dusty Himalayan sky, atmospheric not corporate.
+  --------------------------------------------------------------------------- */
+  --color-brand-sky-50:  #f0f7fc;
+  --color-brand-sky-100: #d6ecf7;
+  --color-brand-sky-200: #a8d4ed;
+  --color-brand-sky-300: #70b8e0;
+  --color-brand-sky-500: #3490c4;    /* Secondary — links, subtle highlights */
+  --color-brand-sky-700: #1f6593;
+  --color-brand-sky-900: #0f3d5c;
+
+  /* ---------------------------------------------------------------------------
+     BRAND ACCENT — Terracotta / Marigold. Warm, from Garhwali textiles.
+     Used ONLY for CTAs (Book Now, WhatsApp buttons) — do not overuse.
+  --------------------------------------------------------------------------- */
+  --color-brand-accent-50:  #fff8f2;
+  --color-brand-accent-100: #fde8d0;
+  --color-brand-accent-200: #f9c9a0;
+  --color-brand-accent-400: #e88c45;
+  --color-brand-accent-500: #d4682a;  /* CTA base — primary button background */
+  --color-brand-accent-600: #b8531e;
+  --color-brand-accent-700: #923f15;
+
+  /* ---------------------------------------------------------------------------
+     EARTH TONES — Warm neutrals. Page backgrounds, cards, borders.
+     Never cold gray — always warm.
+  --------------------------------------------------------------------------- */
+  --color-brand-earth-50:  #faf8f4;   /* Page background */
+  --color-brand-earth-100: #f2ede4;   /* Card background */
+  --color-brand-earth-200: #e4dace;   /* Border / divider */
+  --color-brand-earth-300: #cfc2b0;   /* Muted border */
+  --color-brand-earth-500: #9a8470;   /* Muted text / icons */
+  --color-brand-earth-600: #7a6655;
+  --color-brand-earth-700: #5c4c3e;
+  --color-brand-earth-800: #3e3028;
+  --color-brand-earth-900: #231b13;   /* Primary text */
+
+  /* ---------------------------------------------------------------------------
+     TYPOGRAPHY — Finalized in Phase 2.
+     Heading: Playfair Display — editorial serif, personal not corporate.
+     Body: Inter — highly legible on mobile, clean.
+  --------------------------------------------------------------------------- */
+  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+  /* ---------------------------------------------------------------------------
+     SPACING — Section and layout rhythm.
+  --------------------------------------------------------------------------- */
+  --spacing-section-y:    5rem;    /* 80px vertical section padding */
+  --spacing-section-sm:   3rem;    /* 48px — mobile section padding */
+  --spacing-container-x:  1.25rem; /* 20px — mobile horizontal padding */
+
+  /* ---------------------------------------------------------------------------
+     BORDER RADIUS
+  --------------------------------------------------------------------------- */
+  --radius-sm:     0.375rem;  /* 6px  — badges, chips */
+  --radius-card:   0.75rem;   /* 12px — cards */
+  --radius-button: 0.5rem;    /* 8px  — buttons */
+  --radius-xl:     1.25rem;   /* 20px — hero overlays, feature blocks */
+
+  /* ---------------------------------------------------------------------------
+     SHADOWS — Warm-toned, not cold gray
+  --------------------------------------------------------------------------- */
+  --shadow-card:    0 2px 12px 0 rgba(35, 27, 19, 0.08);
+  --shadow-card-hover: 0 8px 30px 0 rgba(35, 27, 19, 0.14);
+  --shadow-button:  0 2px 8px 0 rgba(212, 104, 42, 0.30);
+
+  /* ---------------------------------------------------------------------------
+     TRANSITIONS
+  --------------------------------------------------------------------------- */
+  --transition-base:   150ms ease-out;
+  --transition-medium: 300ms ease-out;
+  --transition-slow:   500ms ease-out;
+}
+
+/* =============================================================================
+   BASE STYLES
+   ============================================================================= */
+
+:root {
+  --background: var(--color-brand-earth-50);
+  --foreground: var(--color-brand-earth-900);
+  --muted:      var(--color-brand-earth-500);
+  --border:     var(--color-brand-earth-200);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Heading baseline — all headings use the serif font */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-brand-earth-900);
+}
+
+/* Link baseline */
+a {
+  color: var(--color-brand-green-600);
+  text-decoration: none;
+  transition: color var(--transition-base);
+}
+a:hover {
+  color: var(--color-brand-green-700);
+}
+
+/* Focus ring — accessible, on-brand */
+:focus-visible {
+  outline: 2px solid var(--color-brand-accent-500);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+/* Images are block by default */
+img, video {
+  display: block;
+  max-width: 100%;
+}
+
+/* =============================================================================
+   UTILITY CLASSES — used via className, tokens only (RULES.md 3.2)
+   ============================================================================= */
+
+/* Container — max-width wrapper with responsive horizontal padding */
+.container-base {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--spacing-container-x);
+}
+
+@media (min-width: 640px) {
+  .container-base {
+    padding-inline: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-base {
+    padding-inline: 3rem;
+  }
+}
+
+/* Section vertical padding */
+.section-padding {
+  padding-block: var(--spacing-section-sm);
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-block: var(--spacing-section-y);
+  }
+}
+
+/* =============================================================================
+   ACCESSIBILITY — prefers-reduced-motion (required per RULES.md 3.3)
+   ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
