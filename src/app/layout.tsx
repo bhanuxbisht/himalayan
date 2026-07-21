@@ -1,38 +1,35 @@
 /**
  * ROOT LAYOUT — Live Local Himalaya
- *
- * Fonts: Playfair Display (heading) + Inter (body) — confirmed Phase 2.
- * Navbar and Footer are rendered here so they appear on every page.
- * Each page's <main> sits between them.
+ * Google Fonts: Newsreader (Editorial Serif) + Plus Jakarta Sans (Modern Clean Sans)
  */
 
 import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
+import { Newsreader, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 
-const playfair = Playfair_Display({
+const newsreader = Newsreader({
   variable: "--font-heading",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
 });
 
-const inter = Inter({
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Live Local Himalaya — Uttarakhand Travel & Village Experiences",
+    default: "Live Local Himalaya — Authentic Uttarakhand Travel & Village Stays",
     template: "%s | Live Local Himalaya",
   },
   description:
-    "Uttarakhand tour packages, Himalayan village stays, and remote work in the mountains. Live the Himalayas, not just visit them.",
+    "Discover Char Dham Yatra, mountain treks, village homestays, and remote work retreats directly from Uttarakhand.",
   keywords: [
     "Uttarakhand tour packages",
     "Char Dham Yatra",
@@ -55,9 +52,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${playfair.variable} ${inter.variable} h-full antialiased`}
+      className={`${newsreader.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col selection:bg-[var(--color-brand-green-100)] selection:text-[var(--color-brand-green-900)]">
         <Navbar />
         {children}
         <Footer />

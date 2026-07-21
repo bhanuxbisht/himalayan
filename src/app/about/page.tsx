@@ -1,10 +1,27 @@
-// Route placeholder — built in Phase 6
-// RULES.md 3.7: Must frame mission around "supporting local communities + authentic Himalayan experiences"
+/**
+ * ABOUT US PAGE — /about
+ *
+ * Implements RULES.md 3.7: Frames mission around supporting local communities
+ * and authentic Himalayan experiences.
+ */
+
+import type { Metadata } from "next";
+import { AboutMission } from "@/components/sections/AboutMission";
+import { AboutValues } from "@/components/sections/AboutValues";
+import { BookingCTA } from "@/components/sections/BookingCTA";
+
+export const metadata: Metadata = {
+  title: "About Us | Live Local Himalaya",
+  description:
+    "Learn about Live Local Himalaya — supporting Uttarakhand village communities while offering authentic homestays, Yatra packages, and mountain remote work stays.",
+};
+
 export default function AboutPage() {
   return (
-    <main>
-      <h1>About Live Local Himalaya</h1>
-      <p>Coming in Phase 6. Requires real brand story from client.</p>
+    <main id="main-content">
+      <AboutMission />
+      <AboutValues />
+      <BookingCTA />
     </main>
   );
 }

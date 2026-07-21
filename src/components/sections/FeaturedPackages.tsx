@@ -1,19 +1,13 @@
 /**
- * FeaturedPackages — Homepage section showing select tour packages
- *
- * Shows the first 6 packages from the data layer as a responsive grid.
- * Server component — reads directly from /data, no client JS needed.
- * Named export per RULES.md 3.2.
+ * FeaturedPackages — Storytelling Tour Packages Showcase
  */
 
-import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PackageCard } from "@/components/ui/PackageCard";
 import { Button } from "@/components/ui/Button";
 import { packages } from "@/data/packages";
 
-// Show 6 packages on homepage — users see all 10 on /packages
 const FEATURED_COUNT = 6;
 
 export function FeaturedPackages() {
@@ -21,22 +15,20 @@ export function FeaturedPackages() {
 
   return (
     <section
-      className="section-padding"
-      style={{ backgroundColor: "var(--color-brand-earth-50)" }}
+      className="section-padding bg-white border-t border-slate-200"
       aria-labelledby="packages-heading"
     >
       <Container>
         <SectionHeading
-          eyebrow="Uttarakhand Tours"
+          eyebrow="Uttarakhand Journeys"
           heading="Popular Packages"
-          subheading="From the sacred Char Dham circuit to high-altitude treks and wildlife safaris — every package is crafted for the way Uttarakhand deserves to be experienced."
+          subheading="From sacred Char Dham yatras to high-altitude wildflower treks and wildlife safaris — every journey is planned directly from the mountains."
           align="center"
         />
-        {/* id for aria-labelledby */}
         <span id="packages-heading" className="sr-only">Popular Packages</span>
 
         {/* Package grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {featured.map((pkg) => (
             <PackageCard key={pkg.slug} pkg={pkg} />
           ))}
@@ -45,7 +37,7 @@ export function FeaturedPackages() {
         {/* View all CTA */}
         <div className="flex justify-center">
           <Button variant="secondary" size="lg" href="/packages">
-            View All {packages.length} Packages →
+            View All {packages.length} Tour Packages →
           </Button>
         </div>
       </Container>
