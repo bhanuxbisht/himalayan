@@ -53,11 +53,11 @@
 }
 
 /* =============================================================================
-   BASE STYLES — PURE WHITE BACKDROP
+   BASE STYLES — PURE WHITE BACKDROP & INTERACTIVE CURSORS
    ============================================================================= */
 
 :root {
-  --background: #ffffff; /* Pure White Background as explicitly requested */
+  --background: #ffffff; /* Pure White Background */
   --foreground: var(--color-brand-earth-900);
 }
 
@@ -92,16 +92,20 @@ h1, h2, h3, h4 {
 .hero-mountain-card {
   background: linear-gradient(135deg, #153e26 0%, #0d2818 100%);
   box-shadow: 0 24px 48px -12px rgba(13, 40, 24, 0.25);
+  cursor: pointer;
 }
 
-/* Card Hover Elevation */
-.story-card-hover {
+/* Interactive Card Elevate & Pointer Cursor Rule */
+.story-card-hover,
+.card-hover-effect {
+  cursor: pointer !important;
   transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1),
               box-shadow 250ms cubic-bezier(0.16, 1, 0.3, 1),
               border-color 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.story-card-hover:hover {
+.story-card-hover:hover,
+.card-hover-effect:hover {
   transform: translateY(-5px);
   box-shadow: var(--shadow-float);
   border-color: #cbd5e1;
