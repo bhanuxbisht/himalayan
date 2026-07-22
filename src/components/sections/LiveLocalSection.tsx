@@ -1,7 +1,7 @@
 /**
- * LiveLocalSection — World-Class Village Experiences Showcase
- * Enforces Hand Pointer Cursors on All Interactive Cards
- */
+* LiveLocalSection — World-Class Village Experiences Showcase
+* Enforces Hand Pointer Cursors on All Interactive Cards
+*/
 
 import React from "react";
 import Link from "next/link";
@@ -131,7 +131,7 @@ export function LiveLocalSection() {
                     <div className="w-10 h-10 rounded-full bg-[var(--color-brand-green-50)] border border-[var(--color-brand-green-200)] flex items-center justify-center shadow-2xs group-hover:scale-110 transition-transform">
                       {svgIcon}
                     </div>
-                    
+
                     <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${CATEGORY_STYLES[exp.category]}`}>
                       {CATEGORY_DISPLAY_LABELS[exp.category]}
                     </span>
@@ -163,7 +163,7 @@ export function LiveLocalSection() {
           >
             Explore Village Homestays →
           </Link>
-          
+
           <p className="text-sm font-medium text-slate-600">
             Available as add-ons to packages or standalone homestay bookings.
           </p>
