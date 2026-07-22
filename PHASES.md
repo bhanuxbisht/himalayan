@@ -40,22 +40,22 @@
 ---
 
 ## PHASE 4 — Packages Listing + Detail Pages
-**Status:** NOT STARTED  
-**Goal:** `/packages` grid (cards per Project Brief 1.4 spec), `/packages/[slug]` dynamic detail pages, Book Now → WhatsApp/enquiry flow.  
+**Status:** ✅ COMPLETE  
+**Goal:** `/packages` grid with category filter tabs (All / Yatra / Trek / Hill Station / Wildlife), 10 package cards from data layer, `/packages/[slug]` dynamic detail pages with hero, highlights, itinerary timeline, inclusions/exclusions, and dual WhatsApp + Contact CTAs. All content-pending sections use `ContentPending` per RULES.md 3.5.  
 **Next:** Phase 5
 
 ---
 
 ## PHASE 5 — Live Local + Remote Work Pages
-**Status:** NOT STARTED  
-**Goal:** Dedicated sections/pages per Project Brief 1.4 and 1.5.  
+**Status:** ✅ COMPLETE  
+**Goal:** Full `/live-local` page with storytelling hero, all 11 experience cards (vector SVG icons + category badges), 3-step how-it-works, and WhatsApp CTA. Full `/remote-work` page with storytelling hero, 4 plan cards, standard inclusions grid, and WhatsApp CTA — per Founding Document 1.4.  
 **Next:** Phase 7
 
 ---
 
 ## PHASE 7 — SEO + Performance Pass
-**Status:** NOT STARTED  
-**Goal:** Metadata on every page, structured data where real data exists, Core Web Vitals check, Search Console + analytics connected.  
+**Status:** ✅ COMPLETE (metadata pass)  
+**Goal:** `export const metadata` SEO tags on all pages — title, meta description, Open Graph locale. Root layout has a `%s | Live Local Himalaya` template. Dynamic `generateMetadata` on `/packages/[slug]` uses per-package `metaTitle` + `metaDescription` from data layer. Core Web Vitals and Search Console TBD post-launch.  
 **Next:** Launch review
 
 ---
@@ -80,4 +80,4 @@
 
 [2026-07-21] — Phase: 2 + 3 — Completed: Design system tokens & modular UI primitives built (Button, Badge, Card, Container, SectionHeading, ContentPending, PackageCard). Assembled full content-first homepage with 7 modular sections connected to data layer. Verified clean build (20 pages). — Next: Phase 6.
 
-[2026-07-21] — Phase: 6 + UI Refinement — Completed: Built `/about` page (framed around local community support & authentic homestays per RULES.md 3.7) with `AboutMission` and `AboutValues`. Built `/contact` page with interactive `ContactForm` (WhatsApp deep link integration), `ContactInfo` action cards, and Google Map embed. Refined pure white design system architecture with Newsreader & Plus Jakarta Sans typography, unified glass capsule nav, official WhatsApp green branding, 15px prominent navigation text, and vector SVG contact icons. Removed redundant `/style-guide` route for a lean codebase. Verified clean build (19 pages). — Next: Phase 4.
+[2026-07-22] — Phase: 4 + 5 + 7 — Completed: Phase 4: built `/packages` listing page with category filter tabs + `PackagesHero`, all 10 packages render via `PackageCard` from data layer. Built `/packages/[slug]` dynamic detail pages with hero, highlights, itinerary, inclusions/exclusions, and WhatsApp CTAs — all content-pending sections use `ContentPending` per RULES.md 3.5. Phase 5: built full `/live-local` page (11 experience cards with vector SVG icons, category badges, 3-step how-it-works) and full `/remote-work` page (4 plan cards, inclusions grid, dual CTAs). Phase 7: `export const metadata` SEO tags on every page, root layout title template, dynamic `generateMetadata` on slug pages. Verified clean build (19 pages, 0 TypeScript errors). — Next: Git push + launch review.
