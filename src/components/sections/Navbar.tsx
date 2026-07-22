@@ -8,6 +8,8 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { LogoMark } from "@/components/ui/Logo";
+
 const NAV_LINKS = [
   { label: "Packages", href: "/packages" },
   { label: "Live Local", href: "/live-local" },
@@ -35,11 +37,7 @@ export function Navbar() {
             className="flex items-center gap-3 group"
             style={{ textDecoration: "none" }}
           >
-            <div className="w-9 h-9 rounded-full bg-[var(--color-brand-green-700)] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-              <svg className="w-5 h-5 fill-current text-white" viewBox="0 0 24 24">
-                <path d="M14 6l-3.8 5.7L8 9 2 18h20L14 6z" />
-              </svg>
-            </div>
+            <LogoMark size={38} className="group-hover:scale-105 transition-transform" />
             <div className="flex flex-col leading-tight">
               <span
                 className="text-lg md:text-xl font-bold text-[var(--color-brand-green-900)] tracking-tight"

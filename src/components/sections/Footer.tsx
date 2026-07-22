@@ -3,6 +3,7 @@
  */
 
 import Link from "next/link";
+import { LogoMark } from "@/components/ui/Logo";
 
 const FOOTER_NAV = [
   {
@@ -51,11 +52,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-2 space-y-5">
             <Link href="/" className="flex items-center gap-3 group" style={{ textDecoration: "none" }}>
-              <div className="w-10 h-10 rounded-full bg-[var(--color-brand-green-700)] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-                <svg className="w-5 h-5 fill-current text-white" viewBox="0 0 24 24">
-                  <path d="M14 6l-3.8 5.7L8 9 2 18h20L14 6z" />
-                </svg>
-              </div>
+              <LogoMark size={42} className="group-hover:scale-105 transition-transform" />
               <div className="flex flex-col leading-tight">
                 <span
                   className="text-xl md:text-2xl font-bold text-[var(--color-brand-green-900)] tracking-tight"

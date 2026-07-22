@@ -44,8 +44,8 @@ const variantStyles: Record<ButtonVariant, string> = {
   ].join(" "),
 
   whatsapp: [
-    "bg-[var(--color-whatsapp-base)] text-white font-bold",
-    "border border-[var(--color-whatsapp-base)] shadow-[var(--shadow-whatsapp)]",
+    "bg-[var(--color-whatsapp)] text-white font-bold",
+    "border border-[var(--color-whatsapp)] shadow-[0_4px_14px_rgba(37,211,102,0.35)]",
     "hover:bg-[var(--color-whatsapp-hover)] hover:border-[var(--color-whatsapp-hover)]",
     "hover:-translate-y-0.5 active:translate-y-0",
   ].join(" "),
